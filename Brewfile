@@ -8,6 +8,7 @@ brew "age"
 brew "ansible"
 brew "ansible-lint"
 brew "sops"
+brew "opentofu"
 
 ## Media tools
 brew "ffmpeg"
