@@ -3,3 +3,5 @@
 	email = mail@alessandrovitali.net
 [init]
 	defaultBranch = main
+[core]
+    editor = nano
