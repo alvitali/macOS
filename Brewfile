@@ -7,8 +7,9 @@ brew "tmux"
 brew "age"
 brew "ansible"
 brew "ansible-lint"
-brew "sops"
+brew "lima"
 brew "opentofu"
+brew "sops"
 
 ## Media tools
 brew "ffmpeg"
