@@ -9,3 +9,6 @@ Symlink the `.Brewfile` to the home directory by running `ln -s ~/path/to/Brewfi
 To purge all temporary packages, run `brew bundle cleanup --global --force`.
 
 Check which packages have been manually installed (instead of as dependencies) by running `brew leaves`.
+
+## Git / Shell
+Copy the .files into the user directory `~/.`
