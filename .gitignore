@@ -4,3 +4,7 @@
 .AppleDouble
 .LSOverride
 ._*
+
+## SSH secrets — only the config file is committed
+home/.ssh/*
+!home/.ssh/config
