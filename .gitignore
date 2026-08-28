@@ -6,5 +6,5 @@
 ._*
 
 ## SSH secrets — only the config file is committed
-home/.ssh/*
-!home/.ssh/config
+.ssh/*
+!.ssh/config

@@ -2,9 +2,9 @@
 #
 # setup.sh - symlink the dotfiles in this repository into the home directory.
 #
-# Everything under home/ mirrors the home directory, so:
-#
-#   home/.ssh/config  ->  ~/.ssh/config
+# Only the files listed below are installed; everything else in the
+# repository (README, this script, .gitignore, ...) is repo metadata and
+# stays put.
 #
 # Idempotent and safe to re-run. If a target file already exists, it is moved
 # to ~/.dotfiles-backup/ before being replaced by the symlink.
@@ -14,12 +14,11 @@
 set -eu
 
 REPO_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-HOME_PKG="$REPO_DIR/home"
 BACKUP_DIR="$HOME/.dotfiles-backup"
 
-# link <absolute source path> <destination path>
+# link <repo-relative path> <destination path>
 link() {
-    src="$1"
+    src="$REPO_DIR/$1"
     dst="$2"
 
     if [ -L "$dst" ]; then
@@ -42,19 +41,13 @@ link() {
     echo "link  $dst -> $src"
 }
 
-# Mirror home/ into ~. Skip .gitignore and OS droppings so repo metadata is
-# never installed into the home directory.
-find "$HOME_PKG" -type f | while read -r file; do
-    case "$(basename "$file")" in
-        .gitignore|.DS_Store) continue ;;
-    esac
-    rel_path=${file#"$HOME_PKG"/}
-    link "$file" "$HOME/$rel_path"
-done
+link ".Brewfile"   "$HOME/.Brewfile"
+link ".gitconfig"  "$HOME/.gitconfig"
+link ".zshrc"      "$HOME/.zshrc"
+link ".ssh/config" "$HOME/.ssh/config"
 
 # ~/.ssh must not be group/world accessible (sshd StrictModes, and good
-# hygiene for keys). Only touched when it is a real directory, so a
-# stow-folded symlink is left alone.
+# hygiene for keys).
 if [ -d "$HOME/.ssh" ] && [ ! -L "$HOME/.ssh" ]; then
     chmod 700 "$HOME/.ssh"
 fi
