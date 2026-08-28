@@ -1,25 +1,30 @@
 #!/usr/bin/env sh
 #
-# setup.sh - symlink the dotfiles in this repository into the home directory.
+# setup.sh - symlink everything under home/ into the home directory.
 #
-# Only the files listed below are installed; everything else in the
-# repository (README, this script, .gitignore, ...) is repo metadata and
-# stays put.
+# Every file under home/ mirrors its location in ~, e.g.:
 #
-# Idempotent and safe to re-run. If a target file already exists, it is moved
-# to ~/.dotfiles-backup/ before being replaced by the symlink.
+#   home/.ssh/config  ->  ~/.ssh/config
+#
+# To add a config file, drop it into home/ — no changes to this script.
+# Nothing outside home/ is installed, so repo metadata (this script, README,
+# .gitignore, .git) stays put.
+#
+# Idempotent and safe to re-run. Existing files are moved to
+# ~/.dotfiles-backup/ before being replaced by the symlink.
 #
 # Usage: ./setup.sh
 
 set -eu
 
 REPO_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HOME_PKG="$REPO_DIR/home"
 BACKUP_DIR="$HOME/.dotfiles-backup"
 
-# link <repo-relative path> <destination path>
+# link <path relative to home/>
 link() {
-    src="$REPO_DIR/$1"
-    dst="$2"
+    src="$HOME_PKG/$1"
+    dst="$HOME/$1"
 
     if [ -L "$dst" ]; then
         if [ "$(readlink "$dst")" = "$src" ]; then
@@ -41,10 +46,13 @@ link() {
     echo "link  $dst -> $src"
 }
 
-link ".Brewfile"   "$HOME/.Brewfile"
-link ".gitconfig"  "$HOME/.gitconfig"
-link ".zshrc"      "$HOME/.zshrc"
-link ".ssh/config" "$HOME/.ssh/config"
+find "$HOME_PKG" -type f | while read -r file; do
+    case "$(basename "$file")" in
+        # repo metadata that may show up inside home/ — never install these
+        .gitignore|.DS_Store) continue ;;
+    esac
+    link "${file#"$HOME_PKG"/}"
+done
 
 # ~/.ssh must not be group/world accessible (sshd StrictModes, and good
 # hygiene for keys).
