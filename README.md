@@ -12,3 +12,6 @@ Check which packages have been manually installed (instead of as dependencies) b
 
 ## Git / Shell
 Copy the .files into the user directory `~/.`
+
+## SSH
+Copy `.ssh/config` into `~/.ssh/config`.
