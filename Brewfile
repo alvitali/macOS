@@ -10,6 +10,7 @@ brew "ansible-lint"
 brew "direnv"
 brew "docker"
 brew "lima"
+brew "opencode"
 brew "opentofu"
 brew "sops"
 
